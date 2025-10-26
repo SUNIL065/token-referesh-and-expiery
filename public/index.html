@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESTful Contact Management</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>RESTful Contact Management</h1>
+    <p>Manage your contacts using simulated RESTful API operations.</p>
+  </header>
+
+  <main>
+    <section id="add-contact">
+      <h2>Add Contact</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="tel" id="phone" placeholder="Phone" required>
+        <button type="submit">Add Contact</button>
+      </form>
+    </section>
+
+    <section id="contacts-list">
+      <h2>Contact List</h2>
+      <ul id="contactContainer"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 RESTful Contact Management App</p>
+  </footer>
+
+  <!-- Link JS -->
+  <script src="script.js"></script>
+</body>
+</html>

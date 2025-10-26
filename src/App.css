@@ -1,0 +1,151 @@
+/* RESTful Contact Management - style.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background: #007bff;
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+header p {
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+main {
+  flex: 1;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+#add-contact {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+#add-contact h2 {
+  margin-bottom: 1rem;
+  color: #007bff;
+}
+
+#contactForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#contactForm input {
+  flex: 1 1 30%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#contactForm button {
+  flex: 1 1 100%;
+  padding: 0.7rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#contactForm button:hover {
+  background: #0056b3;
+}
+
+#contacts-list {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+#contacts-list h2 {
+  color: #007bff;
+  margin-bottom: 1rem;
+}
+
+#contactContainer {
+  list-style: none;
+}
+
+#contactContainer li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eef1f5;
+  padding: 0.8rem;
+  margin-bottom: 0.6rem;
+  border-radius: 6px;
+}
+
+#contactContainer li .info {
+  flex: 1;
+}
+
+#contactContainer li .actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#contactContainer button {
+  background: #17a2b8;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#contactContainer button:hover {
+  background: #117a8b;
+}
+
+#contactContainer button:last-child {
+  background: #dc3545;
+}
+
+#contactContainer button:last-child:hover {
+  background: #b02a37;
+}
+
+footer {
+  text-align: center;
+  background: #007bff;
+  color: white;
+  padding: 0.8rem 0;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
