@@ -1,148 +1,113 @@
-import React, { useState, useEffect } from "react";
-import "./App.css";
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("applicationForm");
+  const tableBody = document.querySelector("#applicationTable tbody");
+  const exportBtn = document.getElementById("exportCSV");
 
-function App() {
-  // State for contacts
-  const [contacts, setContacts] = useState([]);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-  });
+  let applications = JSON.parse(localStorage.getItem("applications")) || [];
 
-  // Simulated REST API (in-memory)
-  const fakeFetch = (data, method) =>
-    new Promise((resolve) => {
-      console.log(`[${method}] Simulating REST request...`);
-      setTimeout(() => resolve(data), 400);
+  function saveApplications() {
+    localStorage.setItem("applications", JSON.stringify(applications));
+  }
+
+  function renderApplications() {
+    tableBody.innerHTML = "";
+    applications.forEach((app, index) => {
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${app.company}</td>
+        <td>${app.position}</td>
+        <td>${app.status}</td>
+        <td>${app.date}</td>
+        <td>
+          <button class="action-btn edit-btn" data-index="${index}">Edit</button>
+          <button class="action-btn delete-btn" data-index="${index}">Delete</button>
+        </td>
+      `;
+
+      tableBody.appendChild(row);
     });
 
-  // Handle input change
-  const handleChange = (e) => {
-    const { id, value } = e.target;
-    setFormData({ ...formData, [id]: value });
-  };
+    addRowEventListeners();
+  }
 
-  // CREATE contact
-  const handleSubmit = async (e) => {
+  function addRowEventListeners() {
+    document.querySelectorAll(".delete-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const index = e.target.dataset.index;
+        applications.splice(index, 1);
+        saveApplications();
+        renderApplications();
+      });
+    });
+
+    document.querySelectorAll(".edit-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const index = e.target.dataset.index;
+        const app = applications[index];
+
+        document.getElementById("company").value = app.company;
+        document.getElementById("position").value = app.position;
+        document.getElementById("status").value = app.status;
+        document.getElementById("date").value = app.date;
+
+        form.setAttribute("data-edit-index", index);
+        form.querySelector("button[type='submit']").textContent = "Update Application";
+      });
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.phone) return;
-    const newContact = { id: Date.now(), ...formData };
-    const added = await fakeFetch(newContact, "POST");
-    setContacts((prev) => [...prev, added]);
-    setFormData({ name: "", email: "", phone: "" });
-  };
 
-  // READ & render contacts (initial sample)
-  useEffect(() => {
-    const loadSample = async () => {
-      const sample = [
-        { id: 1, name: "Alice Johnson", email: "alice@mail.com", phone: "555-1234" },
-        { id: 2, name: "Bob Smith", email: "bob@mail.com", phone: "555-5678" },
-      ];
-      const fetched = await fakeFetch(sample, "GET");
-      setContacts(fetched);
-    };
-    loadSample();
-  }, []);
+    const company = document.getElementById("company").value.trim();
+    const position = document.getElementById("position").value.trim();
+    const status = document.getElementById("status").value;
+    const date = document.getElementById("date").value;
 
-  // UPDATE contact
-  const handleEdit = async (id) => {
-    const contact = contacts.find((c) => c.id === id);
-    if (!contact) return;
+    const newApp = { company, position, status, date };
 
-    const newName = window.prompt("Edit Name:", contact.name);
-    const newEmail = window.prompt("Edit Email:", contact.email);
-    const newPhone = window.prompt("Edit Phone:", contact.phone);
+    const editIndex = form.getAttribute("data-edit-index");
 
-    if (newName && newEmail && newPhone) {
-      const updated = { ...contact, name: newName, email: newEmail, phone: newPhone };
-      await fakeFetch(updated, "PUT");
-      setContacts((prev) =>
-        prev.map((c) => (c.id === id ? updated : c))
-      );
+    if (editIndex !== null) {
+      applications[editIndex] = newApp;
+      form.removeAttribute("data-edit-index");
+      form.querySelector("button[type='submit']").textContent = "Add Application";
+    } else {
+      applications.push(newApp);
     }
-  };
 
-  // DELETE contact
-  const handleDelete = async (id) => {
-    const confirmed = window.confirm("Delete this contact?");
-    if (!confirmed) return;
+    saveApplications();
+    renderApplications();
+    form.reset();
+  });
 
-    await fakeFetch({}, "DELETE");
-    setContacts((prev) => prev.filter((c) => c.id !== id));
-  };
+  exportBtn.addEventListener("click", () => {
+    if (applications.length === 0) {
+      alert("No applications to export!");
+      return;
+    }
 
-  return (
-    <div className="App">
-      <header>
-        <h1>RESTful Contact Management</h1>
-        <p>Manage your contacts with simulated RESTful operations.</p>
-      </header>
+    const csvRows = [
+      ["Company", "Position", "Status", "Date"]
+    ];
 
-      <main>
-        <section id="add-contact">
-          <h2>Add Contact</h2>
-          <form id="contactForm" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              id="name"
-              placeholder="Full Name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-            <input
-              type="email"
-              id="email"
-              placeholder="Email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-            <input
-              type="tel"
-              id="phone"
-              placeholder="Phone"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-            />
-            <button type="submit">Add Contact</button>
-          </form>
-        </section>
+    applications.forEach(app => {
+      csvRows.push([app.company, app.position, app.status, app.date]);
+    });
 
-        <section id="contacts-list">
-          <h2>Contact List</h2>
-          <ul id="contactContainer">
-            {contacts.length === 0 ? (
-              <li>No contacts yet.</li>
-            ) : (
-              contacts.map((contact) => (
-                <li key={contact.id}>
-                  <div className="info">
-                    <strong>{contact.name}</strong>
-                    <br />
-                    <small>{contact.email}</small>
-                    <br />
-                    <small>{contact.phone}</small>
-                  </div>
-                  <div className="actions">
-                    <button onClick={() => handleEdit(contact.id)}>Edit</button>
-                    <button onClick={() => handleDelete(contact.id)}>Delete</button>
-                  </div>
-                </li>
-              ))
-            )}
-          </ul>
-        </section>
-      </main>
+    const csvContent = csvRows.map(row => row.join(",")).join("\n");
 
-      <footer>
-        <p>© 2025 RESTful Contact Management</p>
-      </footer>
-    </div>
-  );
-}
+    const blob = new Blob([csvContent], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
 
-export default App;
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "job_applications.csv";
+    a.click();
+
+    URL.revokeObjectURL(url);
+  });
+
+  renderApplications();
+});

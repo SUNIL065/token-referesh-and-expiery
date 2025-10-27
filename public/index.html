@@ -1,39 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RESTful Contact Management</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>RESTful Contact Management</h1>
-    <p>Manage your contacts using simulated RESTful API operations.</p>
-  </header>
+  <div class="container">
+    <h1>Job Application Tracker</h1>
 
-  <main>
-    <section id="add-contact">
-      <h2>Add Contact</h2>
-      <form id="contactForm">
-        <input type="text" id="name" placeholder="Full Name" required>
-        <input type="email" id="email" placeholder="Email" required>
-        <input type="tel" id="phone" placeholder="Phone" required>
-        <button type="submit">Add Contact</button>
-      </form>
-    </section>
+    <form id="applicationForm">
+      <input type="text" id="company" placeholder="Company Name" required />
+      <input type="text" id="position" placeholder="Position" required />
+      <select id="status" required>
+        <option value="">Select Status</option>
+        <option value="Applied">Applied</option>
+        <option value="Interviewing">Interviewing</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <input type="date" id="date" required />
+      <button type="submit">Add Application</button>
+    </form>
 
-    <section id="contacts-list">
-      <h2>Contact List</h2>
-      <ul id="contactContainer"></ul>
-    </section>
-  </main>
+    <div class="buttons">
+      <button id="exportCSV">Export to CSV</button>
+    </div>
 
-  <footer>
-    <p>© 2025 RESTful Contact Management App</p>
-  </footer>
+    <table id="applicationTable">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Position</th>
+          <th>Status</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Applications will appear here -->
+      </tbody>
+    </table>
+  </div>
 
-  <!-- Link JS -->
   <script src="script.js"></script>
 </body>
 </html>
